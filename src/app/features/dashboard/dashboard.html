@@ -1,0 +1,93 @@
+<div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="page-sub">A snapshot of your pipeline, contacts, and what's due next.</p>
+  </div>
+</div>
+<div class="stats-grid">
+  <app-stat-card
+    label="Open pipeline"
+    [value]="formatMoney(openPipelineValue())"
+    [hint]="openDealCount() + ' active deals'"
+    icon="◆"
+    accent="#0e9f86"
+  />
+  <app-stat-card
+    label="Contacts"
+    [value]="contactCount().toString()"
+    hint="across all companies "
+    icon="◔"
+    accent="#4e7fe8"
+  />
+  <app-stat-card
+    label="Companies"
+    [value]="companyCount().toString()"
+    hint="tracked accounts"
+    icon="▣"
+    accent="#b36bd4"
+  />
+  <app-stat-card
+    label="Open tasks"
+    [value]="openTaskCount().toString()"
+    hint="need your attention"
+    icon="☰"
+    accent="#e8a33d"
+  />
+</div>
+<section class="panel">
+  <div class="panel-header">
+    <h2>Pipeline flow</h2>
+    <a routerLink="/deals" class="link">View board →</a>
+  </div>
+  <p class="panel-sub">Share of open pipeline value by stage (won and lost deals excluded).</p>
+  <div class="flow-bar">
+    @for (seq of stageFlow(); track seq.stage) {
+      <div
+        class="flow-seq"
+        [style.width.%]="seq.widthPct"
+        [style.background]="seq.color"
+        [title]="seq.label + ': ' + formatMoney(seq.total)"
+      ></div>
+    }
+  </div>
+  <div class="flow-legend">
+    @for (seq of stageFlow(); track seq.stage) {
+      <div class="legend-item">
+        <span class="dot" [style.background]="seq.color"></span>
+        <span class="legend-label">{{ seq.label }}</span>
+        <span class="legend-value">{{ formatMoney(seq.total) }}</span>
+      </div>
+    }
+  </div>
+</section>
+<section class="panel">
+  <div class="panel-header">
+    <h2>Up next</h2>
+    <a routerLink="/activities" class="link">View all →</a>
+  </div>
+  <div class="activity-list">
+    @for (item of upcoming().slice(0, 6); track item.id) {
+      <div class="activity-row">
+        <app-badge
+          [tone]="
+            item.type === 'call'
+              ? 'blue'
+              : item.type === 'meeting'
+                ? 'violet'
+                : item.type === 'email'
+                  ? 'teal'
+                  : 'neutral'
+          "
+          >{{ item.type }}</app-badge
+        >
+        <span class="subject">{{ item.subject }}</span>
+        <span class="who">{{ item.contactId ? contactsFor(item.contactId) : '' }}</span>
+        <span class="due" [class.overdue]="daysUntil(item.dueDate).includes('overdue')">{{
+          daysUntil(item.dueDate)
+        }}</span>
+      </div>
+    } @empty {
+      <p class="empty">Nothing due — you're all caught up.</p>
+    }
+  </div>
+</section>

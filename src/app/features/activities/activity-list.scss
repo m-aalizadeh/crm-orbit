@@ -1,0 +1,85 @@
+.segmented {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: var(--accent);
+  color: white;
+}
+
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.activity-row {
+  display: grid;
+  grid-template-columns: 24px 90px 2fr 1.2fr 1.4fr 100px;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 1.2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+
+  &:first-child {
+    border-top: none;
+  }
+
+  &.done {
+    .subject {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+  }
+}
+
+.subject {
+  font-weight: 500;
+}
+
+.linked {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.due {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .activity-row {
+    grid-template-columns: 24px 1fr;
+    grid-template-areas:
+      'check subject'
+      'check type'
+      'check contact'
+      'check deal'
+      'check due';
+  }
+}

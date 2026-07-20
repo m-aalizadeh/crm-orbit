@@ -1,0 +1,105 @@
+<div class="page-header">
+  <div>
+    <h1>Activities</h1>
+    <p class="page-sub">Calls, emails, meetings, notes, and tasks across your pipeline.</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openAdd()">+ Add Activity</button>
+</div>
+<div class="toolbar">
+  <div class="segmented">
+    <button
+      type="button"
+      [class.active]="statusFilter() === 'open'"
+      (click)="statusFilter.set('open')"
+    >
+      Open
+    </button>
+    <button
+      type="button"
+      [class.active]="statusFilter() === 'done'"
+      (click)="statusFilter.set('done')"
+    >
+      Done
+    </button>
+    <button
+      type="button"
+      [class.active]="statusFilter() === 'all'"
+      (click)="statusFilter.set('all')"
+    >
+      All
+    </button>
+  </div>
+</div>
+<div class="table-card">
+  @for (activity of filtered(); track activity.id) {
+    <div class="activity-row" [class.done]="activity.done">
+      <input
+        type="checkbox"
+        [checked]="activity.done"
+        (change)="toggle(activity.id)"
+        [attr.aria-label]="'Mark ' + activity.subject + ' as done'"
+      />
+      <app-badge [tone]="toneFor(activity.type)">{{ activity.type }}</app-badge>
+      <span class="subject">{{ activity.subject }}</span>
+      <span class="linked">{{ contactName(activity.contactId) }}</span>
+      <span class="linked">{{ dealTitle(activity.dealId) }}</span>
+      <span class="due">{{ activity.dueDate }}</span>
+    </div>
+  } @empty {
+    <p class="empty">Nothing here yet.</p>
+  }
+</div>
+@if (modalOpen()) {
+  <app-modal (close)="closeModal()">
+    <div class="form-shell">
+      <h2>Add Activity</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="row">
+          <div class="field">
+            <label for="type">Type</label>
+            <select id="type" formControlName="type">
+              <option value="call">Call</option>
+              <option value="email">Email</option>
+              <option value="meeting">Meeting</option>
+              <option value="note">Note</option>
+              <option value="task">Task</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dueDate">Due date</label>
+            <input id="dueDate" type="date" formControlName="dueDate" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" formControlName="subject" placeholder="e.g. Follow-up call" />
+          @if (form.controls.subject.invalid && form.controls.subject.touched) {
+            <span class="error">Required</span>
+          }
+        </div>
+        <div class="field">
+          <label for="contactId">Related contact (optional)</label>
+          <select id="contactId" formControlName="contactId">
+            <option value="">None</option>
+            @for (c of contacts(); track c.id) {
+              <option [value]="c.id">{{ c.firstName }} {{ c.lastName }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="dealId">Related deal (optional)</label>
+          <select id="dealId" formControlName="dealId">
+            <option value="">None</option>
+            @for (d of deals(); track d.id) {
+              <option [value]="d.id">{{ d.title }}</option>
+            }
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Activity</button>
+        </div>
+      </form>
+    </div>
+  </app-modal>
+}
