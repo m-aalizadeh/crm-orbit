@@ -1,0 +1,33 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark">◆</span>
+      <span class="name">Orbit CRM</span>
+    </div>
+    <nav>
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active" class="nav-item"
+          ><span class="nav-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+    <div class="sidebar-footer"><p>Orbit CRM . demo data</p></div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="spacer"></div>
+      <div class="user-chip">
+        @if (user(); as u) {
+          <app-avatar [name]="u.name" style="--avatar-size: 32px" />
+          <div class="user-info">
+            <span class="user-name">{{ u.name }}</span>
+            <span class="user-email">{{ u.email }}</span>
+          </div>
+        }
+        <button type="button" class="logout" (click)="logout()">Sign out</button>
+      </div>
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>
