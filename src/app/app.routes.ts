@@ -24,6 +24,11 @@ export const routes: Routes = [
           import('./features/activities/activity-list').then((m) => m.ActivityList),
         title: 'Activities · Orbit CRM',
       },
+      {
+        path: 'companies',
+        loadComponent: () => import('./features/companies/company-list').then((m) => m.CompanyList),
+        title: 'Companies · Orbit CRM',
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

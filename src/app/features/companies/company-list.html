@@ -1,0 +1,107 @@
+<div class="page-header">
+  <div>
+    <h1>Companies</h1>
+    <p class="page-sub">{{ filtered().length }} of {{ companies().length }} companies</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openAdd()">Add Company</button>
+</div>
+<div class="toolbar">
+  <input
+    type="text"
+    placeholder="Search by name or industry..."
+    [ngModel]="search()"
+    (ngModelChange)="search.set($event)"
+    class="search"
+  />
+</div>
+<div class="grid">
+  @for (company of filtered(); track company.id) {
+    <div class="company-card">
+      <div class="card-top">
+        <div>
+          <h3>{{ company.name }}</h3>
+          <span class="industry">{{ company.industry }}</span>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="icon-btn" (click)="openEdit(company)" aria-label="Edit">
+            ✎
+          </button>
+          <button
+            type="button"
+            class="icon-btn danger"
+            (click)="remove(company)"
+            aria-label="Delete"
+          >
+            🗑
+          </button>
+        </div>
+      </div>
+      <dl>
+        <div>
+          <dt>City</dt>
+          <dd>{{ company.city || '-' }}</dd>
+        </div>
+        <div>
+          <dt>Employees</dt>
+          <dd>{{ company.size }}</dd>
+        </div>
+        <div>
+          <dt>Contacts</dt>
+          <dd>{{ contactCount(company.id) }}</dd>
+        </div>
+        <div>
+          <dt>Open Pipelines</dt>
+          <dd>{{ formatMoney(openDealValue(company.id)) }}</dd>
+        </div>
+      </dl>
+      @if (company.website) {
+        <div class="website">{{ company.website }}</div>
+      }
+    </div>
+  } @empty {
+    <p class="empty">No companies match your search.</p>
+  }
+</div>
+
+@if (modalOpen()) {
+  <app-modal (close)="closeModal()">
+    <div class="form-shell">
+      <h2>{{ editingCompany() ? 'Edit company' : 'Add company' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+          <label for="name">Company name</label>
+          <input id="name" formControlName="name" />
+          @if (form.controls.name.invalid && form.controls.name.touched) {
+            <span class="error">Required.</span>
+          }
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="industry">Industry</label>
+            <input id="industry" formControlName="industry" />
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" formControlName="city" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="filed">
+            <label for="website">Website</label>
+            <input id="website" formControlName="website" placeholder="example.com" />
+          </div>
+          <div class="filed">
+            <label for="size">Employees</label>
+            <input id="size" type="number" min="1" formControlName="size" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            {{ editingCompany() ? 'Save Changes' : 'Add Company' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </app-modal>
+}
