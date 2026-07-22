@@ -35,7 +35,7 @@ export class AuthService {
 
   logout(): void {
     this._user.set(null);
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('crm.session');
   }
 
   private restoreSession(): AppUser | null {

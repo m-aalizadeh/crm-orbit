@@ -15,19 +15,31 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
-        canActivate: [authGuard],
         loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+        title: 'Dashboard · Orbit CRM',
       },
       {
-        path: 'activities',
+        path: 'contacts',
         loadComponent: () =>
-          import('./features/activities/activity-list').then((m) => m.ActivityList),
-        title: 'Activities · Orbit CRM',
+          import('./features/contacts/contact-list/contact-list').then((m) => m.ContactList),
+        title: 'Contacts · Orbit CRM',
       },
       {
         path: 'companies',
         loadComponent: () => import('./features/companies/company-list').then((m) => m.CompanyList),
         title: 'Companies · Orbit CRM',
+      },
+      // {
+      //   path: 'deals',
+      //   loadComponent: () =>
+      //     import('./features/deals/deal-board/deal-board').then((m) => m.DealBoard),
+      //   title: 'Pipeline · Orbit CRM',
+      // },
+      {
+        path: 'activities',
+        loadComponent: () =>
+          import('./features/activities/activity-list').then((m) => m.ActivityList),
+        title: 'Activities · Orbit CRM',
       },
     ],
   },

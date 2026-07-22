@@ -1,0 +1,60 @@
+<div class="form-shell">
+  <h2>{{ editing() ? 'Edit contact' : 'Add Contact' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="row">
+      <div class="field">
+        <label for="firstName">First name</label>
+        <input id="firstName" formControlName="firstName" />
+        @if (form.controls.firstName.invalid && form.controls.firstName.touched) {
+          <span class="error">Required.</span>
+        }
+      </div>
+      <div class="field">
+        <label for="lastName">Last name</label>
+        <input id="lastName" formControlName="lastName" />
+        @if (form.controls.lastName.invalid && form.controls.lastName.touched) {
+          <span class="error">Required.</span>
+        }
+      </div>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" formControlName="email" />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <span class="error">Required.</span>
+      }
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" formControlName="phone" />
+      </div>
+      <div class="field">
+        <label for="jobTitle">Job title</label>
+        <input id="jobTitle" formControlName="jobTitle" />
+      </div>
+    </div>
+    <div class="field">
+      <label for="companyId">Company</label>
+      <select id="companyId" formControlName="companyId">
+        <option value="" disabled>Select a company</option>
+        @for (c of companies(); track c.id) {
+          <option [value]="c.id">{{ c.name }}</option>
+        }
+      </select>
+      @if (form.controls.companyId.invalid && form.controls.companyId.touched) {
+        <span class="error">Choose a company.</span>
+      }
+    </div>
+    <div class="field">
+      <label for="tags">Tags (comma-separated)</label>
+      <input id="tags" formControlName="tags" placeholder="decision-maker, technical" />
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary">
+        {{ editing() ? 'Save changes' : 'Add contact' }}
+      </button>
+    </div>
+  </form>
+</div>
