@@ -29,12 +29,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/companies/company-list').then((m) => m.CompanyList),
         title: 'Companies · Orbit CRM',
       },
-      // {
-      //   path: 'deals',
-      //   loadComponent: () =>
-      //     import('./features/deals/deal-board/deal-board').then((m) => m.DealBoard),
-      //   title: 'Pipeline · Orbit CRM',
-      // },
+      {
+        path: 'deals',
+        loadComponent: () => import('./features/deals/deal-board').then((m) => m.DealBoard),
+        title: 'Pipeline · Orbit CRM',
+      },
       {
         path: 'activities',
         loadComponent: () =>

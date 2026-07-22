@@ -1,0 +1,97 @@
+<div class="page-header">
+  <div>
+    <h1>Pipeline</h1>
+    <p class="page-sub">Drag deals between stages to update them.</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openAdd()">+ Add deal</button>
+</div>
+<div class="board">
+  @for (col of columns(); track col.stage) {
+    <div class="column">
+      <div class="column-head" [class]="'stage-' + col.stage">
+        <span class="col-label">{{ col.label }}</span>
+        <span class="col-count">{{ col.deals.length }}</span>
+      </div>
+      <div class="col-total">{{ formatMoney(col.total) }}</div>
+      <div
+        class="drop-list"
+        cdkDropList
+        [id]="col.stage"
+        [cdkDropListData]="col.deals"
+        [cdkDropListConnectedTo]="connectedLists()"
+        (cdkDropListDropped)="drop($event)"
+      >
+        @for (deal of col.deals; track deal.id) {
+          <div class="deal-card" cdkDrag>
+            <div class="deal.title">{{ deal.title }}</div>
+            <div class="deal-company">{{ companyName(deal.companyId) }}</div>
+            <div class="deal-meta">
+              <span class="deal-value">{{ formatMoney(deal.value) }}</span>
+              <span class="deal-prob">{{ deal.probability }}%</span>
+            </div>
+            <div class="deal-contact">{{ contactName(deal.contactId) }}</div>
+          </div>
+        } @empty {
+          <div class="col-empty">No deals</div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (modalOpen()) {
+  <app-modal (close)="closeModal()">
+    <div class="form-shell">
+      <h2>Add deal</h2>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+          <label for="title">Deal Title</label>
+          <input id="title" formControlName="title" placeholder="e.g. Storefront revamp" />
+          @if (form.controls.title.invalid && form.controls.title.touched) {
+            <span class="error">Required.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="companyId">Company</label>
+          <select id="companyId" formControlName="companyId">
+            <option value="" disabled>Select a company</option>
+            @for (c of companies(); track c.id) {
+              <option [value]="c.id">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contactId">Contact</label>
+          <select id="contactId" formControlName="contactId">
+            <option value="" disabled>Select a contact</option>
+            @for (c of contacts(); track c.id) {
+              <option [value]="c.id">{{ c.firstName }} {{ c.lastName }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="value">Value (USD)</label>
+            <input id="value" type="number" min="1" formControlName="value" />
+          </div>
+          <div class="field">
+            <label for="probability">Probability (%)</label>
+            <input id="probability" type="number" min="0" max="100" formControlName="probability" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="expectedCloseDate">Expected close date</label>
+          <input id="expectedCloseDate" type="date" formControlName="expectedCloseDate" />
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add deal</button>
+        </div>
+      </form>
+    </div>
+  </app-modal>
+}

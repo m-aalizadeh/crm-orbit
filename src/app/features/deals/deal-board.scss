@@ -1,0 +1,148 @@
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 250px;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.column {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+}
+
+.column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 0.3rem;
+}
+
+.col-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.col-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}
+
+.col-total {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+
+.stage-lead {
+  border-bottom-color: #8b93a7;
+}
+.stage-qualified {
+  border-bottom-color: #4e7fe8;
+}
+.stage-proposal {
+  border-bottom-color: #e8a33d;
+}
+.stage-negotiation {
+  border-bottom-color: #b36bd4;
+}
+.stage-won {
+  border-bottom-color: #0e9f86;
+}
+.stage-lost {
+  border-bottom-color: #d64550;
+}
+
+.drop-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 60px;
+}
+
+.deal-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  cursor: grab;
+  transition:
+    box-shadow 0.12s ease,
+    transform 0.12s ease;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.deal-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.deal-company {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.deal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+}
+
+.deal-value {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.deal-prob {
+  color: var(--text-muted);
+}
+
+.deal-contact {
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.col-empty {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* CDK drag-and-drop visual states */
+.cdk-drag-preview {
+  box-shadow: 0 12px 30px rgba(18, 22, 31, 0.25);
+  border-radius: 10px;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.drop-list.cdk-drop-list-dragging .deal-card:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
